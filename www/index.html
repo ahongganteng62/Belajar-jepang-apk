@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Belajar Bahasa Jepang</title>
+  <title>Nihongo Master N5-N4-N3</title>
   <style>
     :root {
       --primary: #e11d48;
@@ -15,21 +15,61 @@
       --border: #e2e8f0;
       --success: #10b981;
       --danger: #ef4444;
+      --n5: #059669;
+      --n4: #0284c7;
+      --n3: #7c3aed;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+
+    /* Welcome Credit Overlay */
+    #credit-overlay {
+      position: fixed; inset: 0; z-index: 9999;
+      background: linear-gradient(145deg, #be123c, #881337);
+      display: flex; align-items: center; justify-content: center; padding: 24px;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    #credit-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .credit-card {
+      background: #ffffff; border-radius: 24px; padding: 30px 24px; max-width: 380px; width: 100%;
+      text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.28);
+      animation: popUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes popUp { from { opacity: 0; transform: scale(0.9) translateY(15px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    .credit-emoji { font-size: 3.4rem; margin-bottom: 12px; display: block; }
+    .credit-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; line-height: 1.4; margin-bottom: 8px; }
+    .credit-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 22px; }
+    .credit-btn {
+      width: 100%; background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white; border: none; padding: 14px 20px; border-radius: 14px;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+    }
+    .credit-btn:active { transform: scale(0.97); }
+
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white; padding: 18px 16px; text-align: center;
-      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      color: white; padding: 14px 16px 12px; text-align: center;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.12);
     }
-    header h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.5px; }
-    header p { font-size: 0.8rem; opacity: 0.9; margin-top: 2px; }
+    header h1 { font-size: 1.15rem; font-weight: 700; }
+    header p { font-size: 0.74rem; opacity: 0.9; margin-top: 2px; }
 
-    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
-    .screen { display: none; animation: fadeIn 0.25s ease; }
+    /* Global Level Bar */
+    .level-bar {
+      display: flex; gap: 6px; justify-content: center; margin-top: 10px;
+      background: rgba(0,0,0,0.18); padding: 4px; border-radius: 12px;
+    }
+    .lvl-btn {
+      flex: 1; border: none; background: transparent; color: rgba(255,255,255,0.85);
+      padding: 6px 4px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .lvl-btn.active { background: white; color: var(--primary-dark); box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+
+    .container { max-width: 600px; margin: 0 auto; padding: 14px; }
+    .screen { display: none; animation: fadeIn 0.2s ease; }
     .screen.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Bottom Navigation */
     nav {
@@ -38,127 +78,163 @@
       box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
     }
     nav button {
-      flex: 1; background: none; border: none; padding: 10px 4px;
+      flex: 1; background: none; border: none; padding: 9px 4px;
       font-size: 0.72rem; color: var(--muted); display: flex; flex-direction: column;
-      align-items: center; gap: 4px; cursor: pointer; font-weight: 600;
+      align-items: center; gap: 3px; cursor: pointer; font-weight: 600;
     }
     nav button.active { color: var(--primary); }
-    nav button span.icon { font-size: 1.3rem; }
+    nav button span.icon { font-size: 1.25rem; }
 
-    /* Tabs */
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; background: #e2e8f0; padding: 4px; border-radius: 12px; }
+    /* Tabs & Badges */
+    .tabs { display: flex; gap: 6px; margin-bottom: 12px; background: #e2e8f0; padding: 4px; border-radius: 12px; }
     .tab-btn {
       flex: 1; padding: 8px; border: none; border-radius: 9px; background: transparent;
-      font-weight: 600; font-size: 0.85rem; color: var(--muted); cursor: pointer;
+      font-weight: 600; font-size: 0.82rem; color: var(--muted); cursor: pointer;
     }
     .tab-btn.active { background: var(--card); color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
 
+    .badge { display: inline-block; font-size: 0.68rem; padding: 2px 7px; border-radius: 6px; font-weight: 700; color: white; }
+    .badge-N5 { background: var(--n5); }
+    .badge-N4 { background: var(--n4); }
+    .badge-N3 { background: var(--n3); }
+    .badge-src { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; margin-left: 4px; }
+
     /* Kana & Kanji Grid */
-    .kana-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .kana-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
     .kana-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 12px 4px; text-align: center; cursor: pointer; transition: transform 0.1s;
+      background: var(--card); border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 4px; text-align: center; cursor: pointer;
     }
     .kana-card:active { transform: scale(0.94); border-color: var(--primary); }
-    .kana-char { font-size: 1.5rem; font-weight: 700; color: var(--text); }
-    .kana-romaji { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+    .kana-char { font-size: 1.45rem; font-weight: 700; color: var(--text); }
+    .kana-romaji { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
     .kana-empty { background: transparent; border: none; pointer-events: none; }
 
-    .kanji-list { display: flex; flex-direction: column; gap: 10px; }
+    .kanji-list { display: flex; flex-direction: column; gap: 9px; }
     .kanji-item {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 14px; display: flex; align-items: center; gap: 16px; cursor: pointer;
+      padding: 12px 14px; display: flex; align-items: center; gap: 14px; cursor: pointer;
     }
+    .kanji-item:active { border-color: var(--primary); }
     .kanji-box {
-      width: 60px; height: 60px; background: #fff1f2; color: var(--primary);
+      width: 56px; height: 56px; background: #fff1f2; color: var(--primary);
       border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      font-size: 2rem; font-weight: 700; flex-shrink: 0;
+      font-size: 1.9rem; font-weight: 700; flex-shrink: 0;
     }
-    .kanji-info h3 { font-size: 1rem; margin-bottom: 4px; }
-    .kanji-info p { font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+    .kanji-info h3 { font-size: 0.96rem; margin-bottom: 3px; display: flex; align-items: center; gap: 6px; }
+    .kanji-info p { font-size: 0.79rem; color: var(--muted); line-height: 1.35; }
 
     /* Flashcard */
     .flashcard {
-      background: var(--card); border-radius: 20px; padding: 24px 20px; text-align: center;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 1px solid var(--border);
+      background: var(--card); border-radius: 20px; padding: 20px 18px; text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid var(--border);
     }
-    .fc-img { width: 120px; height: 120px; margin: 0 auto 14px; display: flex; align-items: center; justify-content: center; background: #f1f5f9; border-radius: 50%; }
-    .fc-kanji { font-size: 2.2rem; font-weight: 800; color: var(--text); }
-    .fc-kana { font-size: 1.15rem; color: var(--primary); font-weight: 600; margin-top: 4px; }
+    .fc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .fc-img {
+      width: 106px; height: 106px; margin: 0 auto 12px; display: flex; align-items: center;
+      justify-content: center; background: #f8fafc; border-radius: 50%; border: 2px solid #f1f5f9;
+      font-size: 3.4rem;
+    }
+    .fc-kanji { font-size: 2rem; font-weight: 800; color: var(--text); }
+    .fc-kana { font-size: 1.02rem; color: var(--primary); font-weight: 600; margin-top: 4px; }
     .fc-meaning {
-      margin-top: 16px; padding: 12px; background: #f8fafc; border-radius: 12px;
-      font-size: 1.1rem; font-weight: 700; color: #0f172a; border: 1px dashed #cbd5e1;
+      margin-top: 14px; padding: 12px; background: #fff1f2; border-radius: 12px;
+      font-size: 1.08rem; font-weight: 700; color: #9f1239; border: 1px dashed #fda4af;
     }
     .btn {
-      background: var(--primary); color: white; border: none; padding: 12px 18px;
-      border-radius: 12px; font-weight: 600; font-size: 0.95rem; cursor: pointer;
+      background: var(--primary); color: white; border: none; padding: 12px 16px;
+      border-radius: 12px; font-weight: 600; font-size: 0.88rem; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-row { display: flex; gap: 10px; margin-top: 16px; }
+    .btn-row { display: flex; gap: 10px; margin-top: 14px; }
     .btn-row .btn { flex: 1; }
 
     /* Quiz */
-    .quiz-card { background: var(--card); border-radius: 18px; padding: 20px; border: 1px solid var(--border); }
-    .quiz-header { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-bottom: 16px; }
-    .quiz-q { text-align: center; margin: 16px 0 24px; }
-    .quiz-q .big { font-size: 2.3rem; font-weight: 800; }
-    .quiz-q .sub { font-size: 1rem; color: var(--muted); margin-top: 4px; }
-    .options { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-card { background: var(--card); border-radius: 18px; padding: 18px; border: 1px solid var(--border); }
+    .quiz-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 12px; }
+    .quiz-q { text-align: center; margin: 12px 0 18px; }
+    .quiz-q .big { font-size: 2.1rem; font-weight: 800; }
+    .quiz-q .sub { font-size: 0.94rem; color: var(--muted); margin-top: 4px; }
+    .options { display: flex; flex-direction: column; gap: 9px; }
     .opt-btn {
-      width: 100%; padding: 14px; border-radius: 12px; border: 1.5px solid var(--border);
-      background: var(--card); font-size: 1rem; font-weight: 600; text-align: left; cursor: pointer;
+      width: 100%; padding: 13px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--card); font-size: 0.94rem; font-weight: 600; text-align: left; cursor: pointer;
     }
     .opt-btn.correct { background: #d1fae5; border-color: var(--success); color: #065f46; }
     .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: #991b1b; }
 
-    /* Sentence Builder */
-    .grammar-box { background: var(--card); padding: 16px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 12px; }
-    .grammar-box h3 { color: var(--primary); font-size: 1rem; margin-bottom: 6px; }
-    .grammar-box p { font-size: 0.88rem; color: var(--text); line-height: 1.5; }
-    .grammar-ex { background: #f1f5f9; padding: 10px; border-radius: 8px; margin-top: 8px; font-size: 0.85rem; }
+    /* Bunpou & Sentence Builder */
+    .grammar-box { background: var(--card); padding: 15px; border-radius: 14px; border: 1px solid var(--border); margin-bottom: 11px; }
+    .grammar-box h3 { color: var(--text); font-size: 0.96rem; margin-bottom: 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .grammar-box p { font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    .grammar-ex { background: #f8fafc; padding: 10px; border-radius: 9px; margin-top: 8px; font-size: 0.84rem; border-left: 3px solid var(--primary); cursor: pointer; }
 
     .answer-area {
-      min-height: 58px; background: #fff1f2; border: 2px dashed #fda4af; border-radius: 14px;
-      padding: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0;
+      min-height: 56px; background: #fff1f2; border: 2px dashed #fda4af; border-radius: 14px;
+      padding: 9px; display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin: 12px 0;
     }
-    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0; }
     .word-chip {
-      background: var(--card); border: 1.5px solid #cbd5e1; padding: 10px 14px;
-      border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      background: var(--card); border: 1.5px solid #cbd5e1; padding: 9px 13px;
+      border-radius: 10px; font-size: 0.94rem; font-weight: 600; cursor: pointer;
     }
     .word-chip.selected { background: var(--primary); color: white; border-color: var(--primary); }
-    .feedback { padding: 12px; border-radius: 10px; font-weight: 600; font-size: 0.9rem; margin-top: 12px; display: none; }
+    .feedback { padding: 11px; border-radius: 10px; font-weight: 600; font-size: 0.86rem; margin-top: 12px; display: none; }
+    .summary-count { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
   </style>
 </head>
 <body>
 
+<!-- WELCOME CREDIT POPUP -->
+<div id="credit-overlay">
+  <div class="credit-card">
+    <span class="credit-emoji">🇯🇵✨</span>
+    <div class="credit-title">"Bilang makasih dulu ke bang Leon Ganteng 🙏🏻"</div>
+    <p class="credit-sub">Nihongo Master N5 • N4 • N3<br>(Minna no Nihongo & Irodori Edition)</p>
+    <button class="credit-btn" onclick="closeCredit()">Makasih Bang Leon Ganteng! 🙏🏻</button>
+  </div>
+</div>
+
 <header>
-  <h1>🇯🇵 Nihongo Master</h1>
-  <p>Ketuk huruf atau kata untuk mendengar pelafalan</p>
+  <h1>🇯🇵 Nihongo Master (Minna & Irodori)</h1>
+  <p>Pilih level belajar di bawah & ketuk teks Jepang untuk suara</p>
+  <div class="level-bar">
+    <button class="lvl-btn active" onclick="setGlobalLevel('ALL', this)">Semua Level</button>
+    <button class="lvl-btn" onclick="setGlobalLevel('N5', this)">JLPT N5</button>
+    <button class="lvl-btn" onclick="setGlobalLevel('N4', this)">JLPT N4</button>
+    <button class="lvl-btn" onclick="setGlobalLevel('N3', this)">JLPT N3</button>
+  </div>
 </header>
 
 <div class="container">
-  <!-- SCREEN 1: TABEL HURUF -->
+  <!-- SCREEN 1: HURUF & KANJI -->
   <div id="screen-huruf" class="screen active">
     <div class="tabs">
       <button class="tab-btn active" onclick="switchHurufTab('hiragana', this)">Hiragana</button>
       <button class="tab-btn" onclick="switchHurufTab('katakana', this)">Katakana</button>
-      <button class="tab-btn" onclick="switchHurufTab('kanji', this)">Kanji N5</button>
+      <button class="tab-btn" onclick="switchHurufTab('kanji', this)">Kanji (90)</button>
     </div>
+    <div class="summary-count" id="huruf-count-info">Menampilkan tabel dasar Hiragana</div>
     <div id="huruf-content"></div>
   </div>
 
   <!-- SCREEN 2: FLASHCARD KOTOBA -->
   <div id="screen-flashcard" class="screen">
-    <div style="text-align:right; font-size:0.85rem; color:var(--muted); margin-bottom:8px;" id="fc-counter">1 / 10</div>
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:var(--muted); margin-bottom:8px;">
+      <span id="fc-lvl-info">Level: Semua (75 Kotoba)</span>
+      <span id="fc-counter">1 / 75</span>
+    </div>
     <div class="flashcard">
-      <div class="fc-img" id="fc-svg"></div>
-      <div class="fc-kanji" id="fc-kanji">猫</div>
-      <div class="fc-kana" id="fc-kana">ねこ (neko)</div>
-      <button class="btn btn-outline" style="margin-top:12px; padding:8px 14px; font-size:0.85rem;" onclick="speakCurrentKotoba()">🔊 Dengarkan</button>
-      <div class="fc-meaning" id="fc-meaning" style="display:none;">Kucing</div>
+      <div class="fc-top">
+        <span class="badge badge-N5" id="fc-badge-lvl">N5</span>
+        <span class="badge badge-src" id="fc-badge-src">Minna I</span>
+      </div>
+      <div class="fc-img" id="fc-svg">💧</div>
+      <div class="fc-kanji" id="fc-kanji">水</div>
+      <div class="fc-kana" id="fc-kana">みず (mizu)</div>
+      <button class="btn btn-outline" style="margin-top:10px; padding:7px 14px; font-size:0.82rem;" onclick="speakCurrentKotoba()">🔊 Dengarkan</button>
+      <div class="fc-meaning" id="fc-meaning" style="display:none;">Air</div>
       <div style="margin-top:14px;">
         <button class="btn" style="width:100%; background:#334155;" onclick="toggleMeaning()" id="btn-reveal">👁️ Lihat Arti Indonesia</button>
       </div>
@@ -173,74 +249,47 @@
   <div id="screen-quiz" class="screen">
     <div class="quiz-card">
       <div class="quiz-header">
-        <span id="quiz-progress">Soal 1 / 10</span>
+        <span id="quiz-progress">Soal 1 / 15</span>
+        <span id="quiz-lvl-badge" class="badge badge-N5">N5</span>
         <span id="quiz-score" style="color:var(--primary);">Skor: 0</span>
       </div>
       <div class="quiz-q">
         <div class="big" id="quiz-word">水</div>
-        <div class="sub" id="quiz-sub">みず</div>
+        <div class="sub" id="quiz-sub">みず (mizu)</div>
         <button class="btn btn-outline" style="margin-top:8px; padding:6px 12px; font-size:0.8rem;" onclick="speakQuiz()">🔊 Suara</button>
       </div>
       <div class="options" id="quiz-options"></div>
-      <button class="btn" id="quiz-next-btn" style="width:100%; margin-top:16px; display:none;" onclick="nextQuiz()">Soal Berikutnya ➡️</button>
+      <button class="btn" id="quiz-next-btn" style="width:100%; margin-top:14px; display:none;" onclick="nextQuiz()">Soal Berikutnya ➡️</button>
     </div>
   </div>
 
-  <!-- SCREEN 4: MENYUSUN KALIMAT & PRACTICE -->
+  <!-- SCREEN 4: BUNPOU & PRACTICE -->
   <div id="screen-kalimat" class="screen">
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchKalimatTab('materi', this)">📖 Pola Kalimat</button>
-      <button class="tab-btn" onclick="switchKalimatTab('practice', this)">🧩 Practice Susun</button>
+      <button class="tab-btn active" onclick="switchKalimatTab('materi', this)">📖 Bunpou (24)</button>
+      <button class="tab-btn" onclick="switchKalimatTab('practice', this)">🧩 Practice (30)</button>
     </div>
 
-    <div id="kalimat-materi">
-      <div class="grammar-box">
-        <h3>1. Kalimat Pernyataan Dasar (~は ~です)</h3>
-        <p>Partikel <b>は (wa)</b> menandai topik pembicaraan, dan <b>です (desu)</b> mengakhiri kalimat secara sopan.</p>
-        <div class="grammar-ex">
-          <b>私 は 学生 です。</b><br>
-          <i>Watashi wa gakusei desu.</i><br>
-          Artinya: Saya adalah pelajar.
-        </div>
-      </div>
-      <div class="grammar-box">
-        <h3>2. Melakukan Aktivitas (Objek + を + Kata Kerja)</h3>
-        <p>Dalam bahasa Jepang, <b>kata kerja selalu berada di paling belakang</b>. Partikel <b>を (o)</b> menandai objek yang dikenai tindakan.</p>
-        <div class="grammar-ex">
-          <b>私 は パン を 食べます。</b><br>
-          <i>Watashi wa pan o tabemasu.</i><br>
-          Artinya: Saya makan roti.
-        </div>
-      </div>
-      <div class="grammar-box">
-        <h3>3. Tujuan Tempat (Tempat + へ/に + 行きます)</h3>
-        <p>Gunakan partikel <b>へ (e)</b> atau <b>に (ni)</b> setelah nama tempat sebelum kata kerja pergi (行きます).</p>
-        <div class="grammar-ex">
-          <b>明日 日本 へ 行きます。</b><br>
-          <i>Ashita Nihon e ikimasu.</i><br>
-          Artinya: Besok pergi ke Jepang.
-        </div>
-      </div>
-    </div>
+    <div id="kalimat-materi"></div>
 
     <div id="kalimat-practice" style="display:none;">
       <div class="quiz-card">
         <div class="quiz-header">
-          <span id="prac-num">Latihan 1 / 5</span>
-          <span style="color:var(--primary);">Susun Kalimat</span>
+          <span id="prac-num">Latihan 1 / 30</span>
+          <span id="prac-hint-lvl" class="badge badge-N5">N5</span>
         </div>
-        <p style="font-size:0.85rem; color:var(--muted);">Terjemahkan ke bahasa Jepang:</p>
-        <h3 id="prac-indo" style="margin:6px 0 12px; font-size:1.15rem;">"Saya minum air."</h3>
+        <p style="font-size:0.8rem; color:var(--muted);" id="prac-source">Ref: Minna no Nihongo I</p>
+        <h3 id="prac-indo" style="margin:6px 0 10px; font-size:1.08rem;">"Saya minum air."</h3>
 
         <div class="answer-area" id="prac-answer">
-          <span style="color:#fda4af; font-size:0.85rem;">Ketuk kata di bawah untuk menyusun...</span>
+          <span style="color:#fda4af; font-size:0.83rem;">Ketuk blok kata di bawah...</span>
         </div>
 
         <div class="word-bank" id="prac-bank"></div>
 
         <div class="btn-row">
           <button class="btn btn-outline" onclick="resetPractice()">🔄 Ulangi</button>
-          <button class="btn" onclick="checkPractice()">✅ Periksa Jawaban</button>
+          <button class="btn" onclick="checkPractice()">✅ Periksa</button>
         </div>
 
         <div class="feedback" id="prac-feedback"></div>
@@ -254,22 +303,29 @@
   <button class="active" onclick="navTo('huruf', this)"><span class="icon">あ</span>Huruf</button>
   <button onclick="navTo('flashcard', this)"><span class="icon">🗂️</span>Flashcard</button>
   <button onclick="navTo('quiz', this)"><span class="icon">🎯</span>Quiz</button>
-  <button onclick="navTo('kalimat', this)"><span class="icon">🧩</span>Kalimat</button>
+  <button onclick="navTo('kalimat', this)"><span class="icon">🧩</span>Bunpou</button>
 </nav>
 
 <script>
-  // --- TEXT TO SPEECH (SUARA JEPANG) ---
+  function closeCredit() {
+    speak('ありがとうございます');
+    document.getElementById('credit-overlay').classList.add('hidden');
+  }
+
+  let globalLevel = 'ALL';
+  let currentHurufTab = 'hiragana';
+
   function speak(text) {
     if ('speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'ja-JP';
-      u.rate = 0.9;
+      u.rate = 0.88;
       window.speechSynthesis.speak(u);
     }
   }
 
-  // --- DATA HURUF ---
+  // --- HIRAGANA & KATAKANA ---
   const hiraganaData = [
     ['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'],
     ['か','ka'],['き','ki'],['く','ku'],['け','ke'],['こ','ko'],
@@ -298,43 +354,311 @@
     ['ン','n'],['',''],['',''],['',''],['','']
   ];
 
+  // --- 90 KANJI (30 N5, 30 N4, 30 N3) ---
   const kanjiData = [
-    { k: '日', read: 'にち / ひ (nichi / hi)', mean: 'Hari / Matahari' },
-    { k: '本', read: 'ほん / もと (hon / moto)', mean: 'Buku / Asal' },
-    { k: '人', read: 'じん / ひと (jin / hito)', mean: 'Orang' },
-    { k: '水', read: 'すい / みず (sui / mizu)', mean: 'Air' },
-    { k: '火', read: 'か / ひ (ka / hi)', mean: 'Api' },
-    { k: '山', read: 'さん / やま (san / yama)', mean: 'Gunung' },
-    { k: '川', read: 'せん / かわ (sen / kawa)', mean: 'Sungai' },
-    { k: '学', read: 'がく / まなぶ (gaku)', mean: 'Belajar' },
-    { k: '食', read: 'しょく / たべる (taberu)', mean: 'Makan' },
-    { k: '飲', read: 'いん / のむ (nomu)', mean: 'Minum' }
+    // N5 (30)
+    { k: '一', read: 'いち / ひと (ichi / hito)', mean: 'Satu', lvl: 'N5', ex: '一人 (hitori - 1 orang)' },
+    { k: '二', read: 'に / ふた (ni / futa)', mean: 'Dua', lvl: 'N5', ex: '二月 (nigatsu - Februari)' },
+    { k: '三', read: 'さん / みっ (san / mit)', mean: 'Tiga', lvl: 'N5', ex: '三時 (sanji - Jam 3)' },
+    { k: '四', read: 'し / よん (shi / yon)', mean: 'Empat', lvl: 'N5', ex: '四月 (shigatsu - April)' },
+    { k: '五', read: 'ご / いつ (go / itsu)', mean: 'Lima', lvl: 'N5', ex: '五分 (gofun - 5 menit)' },
+    { k: '百', read: 'ひゃく (hyaku)', mean: 'Seratus', lvl: 'N5', ex: '三百円 (sanbyaku-en)' },
+    { k: '千', read: 'せん (sen)', mean: 'Seribu', lvl: 'N5', ex: '千円 (sen-en - 1000 yen)' },
+    { k: '万', read: 'まん (man)', mean: 'Puluh Ribu', lvl: 'N5', ex: '一万円 (ichiman-en)' },
+    { k: '円', read: 'えん (en)', mean: 'Yen / Lingkaran', lvl: 'N5', ex: '百円 (hyaku-en)' },
+    { k: '日', read: 'にち / ひ (nichi / hi)', mean: 'Hari / Matahari', lvl: 'N5', ex: '毎日 (mainichi - setiap hari)' },
+    { k: '月', read: 'げつ / つき (getsu / tsuki)', mean: 'Bulan', lvl: 'N5', ex: '月曜日 (getsuyoubi - Senin)' },
+    { k: '年', read: 'ねん / とし (nen / toshi)', mean: 'Tahun', lvl: 'N5', ex: '今年 (kotoshi - tahun ini)' },
+    { k: '時', read: 'じ / とき (ji / toki)', mean: 'Jam / Waktu', lvl: 'N5', ex: '時間 (jikan - waktu/durasi)' },
+    { k: '今', read: 'こん / いま (kon / ima)', mean: 'Sekarang', lvl: 'N5', ex: '今日 (kyou - hari ini)' },
+    { k: '人', read: 'じん / ひと (jin / hito)', mean: 'Orang', lvl: 'N5', ex: '日本人 (nihonjin - org Jepang)' },
+    { k: '男', read: 'だん / おとこ (dan / otoko)', mean: 'Laki-laki', lvl: 'N5', ex: '男の人 (otoko no hito - pria)' },
+    { k: '女', read: 'じょ / おんな (jo / onna)', mean: 'Perempuan', lvl: 'N5', ex: '女の人 (onna no hito - wanita)' },
+    { k: '子', read: 'し / こ (shi / ko)', mean: 'Anak', lvl: 'N5', ex: '子ども (kodomo - anak-anak)' },
+    { k: '父', read: 'ふ / ちち (fu / chichi)', mean: 'Ayah', lvl: 'N5', ex: 'お父さん (otousan)' },
+    { k: '母', read: 'ぼ / はは (bo / haha)', mean: 'Ibu', lvl: 'N5', ex: 'お母さん (okaasan)' },
+    { k: '水', read: 'すい / みず (sui / mizu)', mean: 'Air', lvl: 'N5', ex: '水曜日 (suiyoubi - Rabu)' },
+    { k: '火', read: 'か / ひ (ka / hi)', mean: 'Api', lvl: 'N5', ex: '火曜日 (kayoubi - Selasa)' },
+    { k: '山', read: 'さん / やま (san / yama)', mean: 'Gunung', lvl: 'N5', ex: '富士山 (Fujisan - Gn. Fuji)' },
+    { k: '川', read: 'せん / かわ (sen / kawa)', mean: 'Sungai', lvl: 'N5', ex: '川 (kawa - sungai)' },
+    { k: '学', read: 'がく / まなぶ (gaku)', mean: 'Belajar', lvl: 'N5', ex: '学生 (gakusei - pelajar)' },
+    { k: '校', read: 'こう (kou)', mean: 'Sekolah', lvl: 'N5', ex: '学校 (gakkou - sekolah)' },
+    { k: '食', read: 'しょく / たべる (taberu)', mean: 'Makan', lvl: 'N5', ex: '食事 (shokuji - makan)' },
+    { k: '飲', read: 'いん / のむ (nomu)', mean: 'Minum', lvl: 'N5', ex: '飲み物 (nomimono - minuman)' },
+    { k: '行', read: 'こう / いく (iku)', mean: 'Pergi', lvl: 'N5', ex: '銀行 (ginkou - bank)' },
+    { k: '来', read: 'らい / くる (kuru)', mean: 'Datang', lvl: 'N5', ex: '来年 (rainen - tahun depan)' },
+
+    // N4 (30)
+    { k: '会', read: 'かい / あう (kai / au)', mean: 'Bertemu / Perkumpulan', lvl: 'N4', ex: '会社 (kaisha - perusahaan)' },
+    { k: '社', read: 'しゃ (sha)', mean: 'Perusahaan / Kuil', lvl: 'N4', ex: '社員 (shain - karyawan)' },
+    { k: '店', read: 'てん / みせ (ten / mise)', mean: 'Toko', lvl: 'N4', ex: '店員 (ten-in - pelayan toko)' },
+    { k: '駅', read: 'えき (eki)', mean: 'Stasiun', lvl: 'N4', ex: '駅前 (ekimae - depan stasiun)' },
+    { k: '病', read: 'びょう (byou)', mean: 'Sakit', lvl: 'N4', ex: '病院 (byouin - rumah sakit)' },
+    { k: '院', read: 'いん (in)', mean: 'Institusi / Gedung', lvl: 'N4', ex: '大学院 (daigakuin - pascasarjana)' },
+    { k: '薬', read: 'やく / くすり (kusuri)', mean: 'Obat', lvl: 'N4', ex: '薬局 (yakkyoku - apotek)' },
+    { k: '医', read: 'い (i)', mean: 'Medis / Dokter', lvl: 'N4', ex: '医者 (isha - dokter)' },
+    { k: '者', read: 'しゃ / もの (sha / mono)', mean: 'Orang (profesi)', lvl: 'N4', ex: '学者 (gakusha - ilmuwan)' },
+    { k: '働', read: 'どう / はたらく (hataraku)', mean: 'Bekerja', lvl: 'N4', ex: '働く (hataraku - bekerja)' },
+    { k: '仕', read: 'し (shi)', mean: 'Melayani / Tugas', lvl: 'N4', ex: '仕事 (shigoto - pekerjaan)' },
+    { k: '事', read: 'じ / こと (ji / koto)', mean: 'Hal / Urusan', lvl: 'N4', ex: '食事 (shokuji - makan)' },
+    { k: '作', read: 'さく / つくる (tsukuru)', mean: 'Membuat', lvl: 'N4', ex: '作文 (sakubun - karangan)' },
+    { k: '使', read: 'し / つかう (tsukau)', mean: 'Menggunakan', lvl: 'N4', ex: '使い方 (tsukaikata - cara pakai)' },
+    { k: '送', read: 'そう / おくる (okuru)', mean: 'Mengirim', lvl: 'N4', ex: '送る (okuru - mengirim)' },
+    { k: '届', read: 'とどく / とどける (todoku)', mean: 'Sampai / Mengantarkan', lvl: 'N4', ex: '届く (todoku - tiba)' },
+    { k: '貸', read: 'たい / かす (kasu)', mean: 'Meminjamkan', lvl: 'N4', ex: '貸す (kasu - meminjamkan)' },
+    { k: '借', read: 'しゃく / かりる (kariru)', mean: 'Meminjam', lvl: 'N4', ex: '借りる (kariru - meminjam)' },
+    { k: '教', read: 'きょう / おしえる (oshieru)', mean: 'Mengajar / Memberitahu', lvl: 'N4', ex: '教室 (kyoushitsu - ruang kelas)' },
+    { k: '習', read: 'しゅう / ならう (narau)', mean: 'Belajar (berlatih)', lvl: 'N4', ex: '練習 (renshuu - latihan)' },
+    { k: '漢', read: 'かん (kan)', mean: 'Tiongkok / Aksara Han', lvl: 'N4', ex: '漢字 (kanji)' },
+    { k: '字', read: 'じ (ji)', mean: 'Huruf / Karakter', lvl: 'N4', ex: '文字 (moji - huruf)' },
+    { k: '試', read: 'し / ためす (tamesu)', mean: 'Mencoba / Ujian', lvl: 'N4', ex: '試験 (shiken - ujian)' },
+    { k: '験', read: 'けん (ken)', mean: 'Menguji / Efek', lvl: 'N4', ex: '経験 (keiken - pengalaman)' },
+    { k: '旅', read: 'りょ / たび (tabi)', mean: 'Perjalanan', lvl: 'N4', ex: '旅行 (ryokou - wisata)' },
+    { k: '海', read: 'かい / うみ (umi)', mean: 'Laut', lvl: 'N4', ex: '海外 (kaigai - luar negeri)' },
+    { k: '空', read: 'くう / そら (sora)', mean: 'Langit / Kosong', lvl: 'N4', ex: '空港 (kuukou - bandara)' },
+    { k: '港', read: 'こう / みなと (minato)', mean: 'Pelabuhan', lvl: 'N4', ex: '港 (minato - pelabuhan)' },
+    { k: '急', read: 'きゅう / いそぐ (isogu)', mean: 'Buru-buru / Cepat', lvl: 'N4', ex: '急行 (kyuukou - kereta ekspres)' },
+    { k: '便利', read: 'べんり (benri)', mean: 'Praktis / Nyaman', lvl: 'N4', ex: '便利な店 (toko yang praktis)' },
+
+    // N3 (30)
+    { k: '政', read: 'せい (sei)', mean: 'Politik / Pemerintahan', lvl: 'N3', ex: '政治 (seiji - politik)' },
+    { k: '経', read: 'けい / へる (kei / heru)', mean: 'Ekonomi / Melewati', lvl: 'N3', ex: '経済 (keizai - ekonomi)' },
+    { k: '済', read: 'さい / すむ (sumu)', mean: 'Selesai / Ekonomi', lvl: 'N3', ex: '返済 (hensai - pelunasan)' },
+    { k: '法', read: 'ほう (hou)', mean: 'Hukum / Metode', lvl: 'N3', ex: '法律 (houritsu - hukum)' },
+    { k: '律', read: 'りつ (ritsu)', mean: 'Aturan / Ritme', lvl: 'N3', ex: '規律 (kiritsu - disiplin)' },
+    { k: '際', read: 'さい / きわ (sai / kiwa)', mean: 'Kesempatan / Batas', lvl: 'N3', ex: '国際 (kokusai - internasional)' },
+    { k: '関', read: 'かん / せき (kan)', mean: 'Hubungan / Terkait', lvl: 'N3', ex: '関係 (kankei - hubungan)' },
+    { k: '係', read: 'けい / かかり (kakari)', mean: 'Petugas / Kaitan', lvl: 'N3', ex: '係員 (kakariin - petugas)' },
+    { k: '情', read: 'じょう / なさけ (jou)', mean: 'Informasi / Perasaan', lvl: 'N3', ex: '情報 (jouhou - informasi)' },
+    { k: '報', read: 'ほう (hou)', mean: 'Laporan / Kabar', lvl: 'N3', ex: '報告 (houkoku - laporan)' },
+    { k: '感', read: 'かん (kan)', mean: 'Perasaan / Kesan', lvl: 'N3', ex: '感謝 (kansha - rasa terima kasih)' },
+    { k: '想', read: 'そう (sou)', mean: 'Pikiran / Imajinasi', lvl: 'N3', ex: '想像 (souzou - imajinasi)' },
+    { k: '決', read: 'けつ / きめる (kimeru)', mean: 'Memutuskan', lvl: 'N3', ex: '決定 (kettei - keputusan)' },
+    { k: '定', read: 'てい / さだめる (sadameru)', mean: 'Menetapkan / Pasti', lvl: 'N3', ex: '予定 (yotei - rencana)' },
+    { k: '変', read: 'へん / かわる (kawaru)', mean: 'Berubah / Aneh', lvl: 'N3', ex: '変化 (henka - perubahan)' },
+    { k: '化', read: 'か / ばける (ka)', mean: 'Perubahan / Wujud', lvl: 'N3', ex: '文化 (bunka - budaya)' },
+    { k: '続', read: 'ぞく / つづく (tsuzuku)', mean: 'Berlanjut', lvl: 'N3', ex: '続ける (tsuzukeru - melanjutkan)' },
+    { k: '増', read: 'ぞう / ふえる (fueru)', mean: 'Bertambah', lvl: 'N3', ex: '増加 (zouka - peningkatan)' },
+    { k: '減', read: 'げん / へる (heru)', mean: 'Berkurang', lvl: 'N3', ex: '減少 (genshou - penurunan)' },
+    { k: '選', read: 'せん / えらぶ (erabu)', mean: 'Memilih', lvl: 'N3', ex: '選挙 (senkyo - pemilu)' },
+    { k: '守', read: 'しゅ / まもる (mamoru)', mean: 'Melindungi / Mematuhi', lvl: 'N3', ex: '約束を守る (menepati janji)' },
+    { k: '伝', read: 'でん / つたえる (tsutaeru)', mean: 'Menyampaikan', lvl: 'N3', ex: '手伝う (tetsudau - membantu)' },
+    { k: '信', read: 'しん (shin)', mean: 'Percaya / Sinyal', lvl: 'N3', ex: '信じる (shinjiru - percaya)' },
+    { k: '頼', read: 'らい / たのむ (tanomu)', mean: 'Memohon / Mengandalkan', lvl: 'N3', ex: '信頼 (shinrai - kepercayaan)' },
+    { k: '難', read: 'なん / むずかしい (muzukashii)', mean: 'Sulit / Bencana', lvl: 'N3', ex: '困難 (konnan - kesulitan)' },
+    { k: '簡', read: 'かん (kan)', mean: 'Sederhana', lvl: 'N3', ex: '簡単 (kantan - mudah)' },
+    { k: '単', read: 'たん (tan)', mean: 'Tunggal / Sederhana', lvl: 'N3', ex: '単語 (tango - kosakata)' },
+    { k: '必', read: 'ひつ / かならず (kanarazu)', mean: 'Pasti / Wajib', lvl: 'N3', ex: '必要 (hitsuyou - perlu)' },
+    { k: '要', read: 'よう / いる (you / iru)', mean: 'Penting / Membutuhkan', lvl: 'N3', ex: '重要 (juuyou - penting)' },
+    { k: '環', read: 'かん (kan)', mean: 'Lingkungan / Cincin', lvl: 'N3', ex: '環境 (kankyou - lingkungan)' }
   ];
 
-  function renderKana(list) {
+  // --- 75 KOTOBA (25 N5, 25 N4, 25 N3) ---
+  const kotobaList = [
+    // N5 (25) - Minna I & Irodori
+    { kanji: '水', kana: 'みず (mizu)', speak: 'みず', mean: 'Air', lvl: 'N5', src: 'Minna I', icon: '💧' },
+    { kanji: 'ご飯', kana: 'ごはん (gohan)', speak: 'ごはん', mean: 'Nasi / Makanan', lvl: 'N5', src: 'Minna I', icon: '🍚' },
+    { kanji: 'お茶', kana: 'おちゃ (ocha)', speak: 'おちゃ', mean: 'Teh Hijau Jepang', lvl: 'N5', src: 'Irodori', icon: '🍵' },
+    { kanji: '魚', kana: 'さかな (sakana)', speak: 'さかな', mean: 'Ikan', lvl: 'N5', src: 'Minna I', icon: '🐟' },
+    { kanji: '野菜', kana: 'やさい (yasai)', speak: 'やさい', mean: 'Sayuran', lvl: 'N5', src: 'Irodori', icon: '🥬' },
+    { kanji: '食べます', kana: 'たべます (tabemasu)', speak: 'たべます', mean: 'Makan', lvl: 'N5', src: 'Minna I', icon: '🍽️' },
+    { kanji: '飲みます', kana: 'のみます (nomimasu)', speak: 'のみます', mean: 'Minum', lvl: 'N5', src: 'Minna I', icon: '🥤' },
+    { kanji: '行きます', kana: 'いきます (ikimasu)', speak: 'いきます', mean: 'Pergi', lvl: 'N5', src: 'Minna I', icon: '🚶' },
+    { kanji: '買います', kana: 'かいます (kaimasu)', speak: 'かいます', mean: 'Membeli', lvl: 'N5', src: 'Minna I', icon: '🛍️' },
+    { kanji: '見ます', kana: 'みます (mimasu)', speak: 'みます', mean: 'Melihat / Menonton', lvl: 'N5', src: 'Minna I', icon: '👀' },
+    { kanji: '聞きます', kana: 'ききます (kikimasu)', speak: 'ききます', mean: 'Mendengar / Bertanya', lvl: 'N5', src: 'Minna I', icon: '🎧' },
+    { kanji: '読みます', kana: 'よみます (yomimasu)', speak: 'よみます', mean: 'Membaca', lvl: 'N5', src: 'Minna I', icon: '📖' },
+    { kanji: '書きます', kana: 'かきます (kakimasu)', speak: 'かきます', mean: 'Menulis', lvl: 'N5', src: 'Minna I', icon: '✍️' },
+    { kanji: '学校', kana: 'がっこう (gakkou)', speak: 'がっこう', mean: 'Sekolah', lvl: 'N5', src: 'Minna I', icon: '🏫' },
+    { kanji: '駅', kana: 'えき (eki)', speak: 'えき', mean: 'Stasiun', lvl: 'N5', src: 'Minna I', icon: '🚉' },
+    { kanji: '病院', kana: 'びょういん (byouin)', speak: 'びょういん', mean: 'Rumah Sakit', lvl: 'N5', src: 'Minna I', icon: '🏥' },
+    { kanji: '電車', kana: 'でんしゃ (densha)', speak: 'でんしゃ', mean: 'Kereta Listrik', lvl: 'N5', src: 'Minna I', icon: '🚃' },
+    { kanji: '時計', kana: 'とけい (tokei)', speak: 'とけい', mean: 'Jam', lvl: 'N5', src: 'Minna I', icon: '⏰' },
+    { kanji: '傘', kana: 'かさ (kasa)', speak: 'かさ', mean: 'Payung', lvl: 'N5', src: 'Minna I', icon: '☂️' },
+    { kanji: '天気', kana: 'てんき (tenki)', speak: 'てんき', mean: 'Cuaca', lvl: 'N5', src: 'Irodori', icon: '⛅' },
+    { kanji: '美味しい', kana: 'おいしい (oishii)', speak: 'おいしい', mean: 'Enak / Lezat', lvl: 'N5', src: 'Irodori', icon: '😋' },
+    { kanji: '新しい', kana: 'あたらしい (atarashii)', speak: 'あたらしい', mean: 'Baru', lvl: 'N5', src: 'Minna I', icon: '✨' },
+    { kanji: '元気', kana: 'げんき (genki)', speak: 'げんき', mean: 'Sehat / Bersemangat', lvl: 'N5', src: 'Minna I', icon: '💪' },
+    { kanji: '仕事', kana: 'しごと (shigoto)', speak: 'しごと', mean: 'Pekerjaan', lvl: 'N5', src: 'Irodori', icon: '💼' },
+    { kanji: '家族', kana: 'かぞく (kazoku)', speak: 'かぞく', mean: 'Keluarga', lvl: 'N5', src: 'Irodori', icon: '👨‍👩‍👧‍👦' },
+
+    // N4 (25) - Minna II & Irodori
+    { kanji: '経験', kana: 'けいけん (keiken)', speak: 'けいけん', mean: 'Pengalaman', lvl: 'N4', src: 'Minna II', icon: '🧭' },
+    { kanji: '趣味', kana: 'しゅみ (shumi)', speak: 'しゅみ', mean: 'Hobi', lvl: 'N4', src: 'Minna I', icon: '🎨' },
+    { kanji: '約束', kana: 'やくそく (yakusoku)', speak: 'やくそく', mean: 'Janji', lvl: 'N4', src: 'Minna II', icon: '🤝' },
+    { kanji: '準備', kana: 'じゅんび (junbi)', speak: 'じゅんび', mean: 'Persiapan', lvl: 'N4', src: 'Irodori', icon: '📋' },
+    { kanji: '連絡', kana: 'れんらく (renraku)', speak: 'れんらく', mean: 'Menghubungi / Kontak', lvl: 'N4', src: 'Irodori', icon: '📱' },
+    { kanji: '相談', kana: 'そうだん (soudan)', speak: 'そうだん', mean: 'Berdiskusi / Konsultasi', lvl: 'N4', src: 'Irodori', icon: '💬' },
+    { kanji: '説明', kana: 'せつめい (setsumei)', speak: 'せつめい', mean: 'Penjelasan', lvl: 'N4', src: 'Minna II', icon: '📊' },
+    { kanji: '案内', kana: 'あんない (annai)', speak: 'あんない', mean: 'Panduan / Mengantar', lvl: 'N4', src: 'Minna II', icon: '🗺️' },
+    { kanji: '参加', kana: 'さんか (sanka)', speak: 'さんか', mean: 'Partisipasi / Ikut serta', lvl: 'N4', src: 'Irodori', icon: '🙋' },
+    { kanji: '応援', kana: 'おうえん (ouen)', speak: 'おうえん', mean: 'Dukungan / Menyemangati', lvl: 'N4', src: 'Irodori', icon: '📣' },
+    { kanji: '交通', kana: 'こうつう (koutsuu)', speak: 'こうつう', mean: 'Lalu Lintas / Transportasi', lvl: 'N4', src: 'Minna II', icon: '🚦' },
+    { kanji: '空港', kana: 'くうこう (kuukou)', speak: 'くうこう', mean: 'Bandara', lvl: 'N4', src: 'Minna II', icon: '✈️' },
+    { kanji: '習慣', kana: 'しゅうかん (shuukan)', speak: 'しゅうかん', mean: 'Kebiasaan / Adat', lvl: 'N4', src: 'Irodori', icon: '🔄' },
+    { kanji: '故障', kana: 'こしょう (koshou)', speak: 'こしょう', mean: 'Kerusakan (Mesin)', lvl: 'N4', src: 'Minna II', icon: '🛠️' },
+    { kanji: '片付けます', kana: 'かたづけます (katazukemasu)', speak: 'かたづけます', mean: 'Membereskan / Merapikan', lvl: 'N4', src: 'Minna II', icon: '🧹' },
+    { kanji: '調べます', kana: 'しらべます (shirabemasu)', speak: 'しらべます', mean: 'Memeriksa / Mencari tahu', lvl: 'N4', src: 'Minna II', icon: '🔍' },
+    { kanji: '決めます', kana: 'きめます (kimemasu)', speak: 'きめます', mean: 'Memutuskan', lvl: 'N4', src: 'Minna II', icon: '🎯' },
+    { kanji: '続けます', kana: 'つづけます (tsuzukemasu)', speak: 'つづけます', mean: 'Melanjutkan', lvl: 'N4', src: 'Minna II', icon: '⏩' },
+    { kanji: '見つけます', kana: 'みつけます (mitsukemasu)', speak: 'みつけます', mean: 'Menemukan', lvl: 'N4', src: 'Minna II', icon: '💡' },
+    { kanji: '間に合います', kana: 'まにあいます (maniaimasu)', speak: 'まにあいます', mean: 'Tepat waktu / Sempat', lvl: 'N4', src: 'Minna II', icon: '⏱️' },
+    { kanji: '丁寧', kana: 'ていねい (teinei)', speak: 'ていねい', mean: 'Sopan / Teliti', lvl: 'N4', src: 'Minna II', icon: '🙇' },
+    { kanji: '安全', kana: 'あんぜん (anzen)', speak: 'あんぜん', mean: 'Aman / Keselamatan', lvl: 'N4', src: 'Irodori', icon: '🛡️' },
+    { kanji: '危険', kana: 'きけん (kiken)', speak: 'きけん', mean: 'Berbahaya', lvl: 'N4', src: 'Minna II', icon: '⚠️' },
+    { kanji: '複雑', kana: 'ふくざつ (fukuzatsu)', speak: 'ふくざつ', mean: 'Rumit / Kompleks', lvl: 'N4', src: 'Minna II', icon: '🕸️' },
+    { kanji: '残念', kana: 'ざんねん (zannen)', speak: 'ざんねん', mean: 'Sayang sekali / Kecewa', lvl: 'N4', src: 'Minna II', icon: '😔' },
+
+    // N3 (25)
+    { kanji: '環境', kana: 'かんきょう (kankyou)', speak: 'かんきょう', mean: 'Lingkungan', lvl: 'N3', src: 'JLPT N3', icon: '🌍' },
+    { kanji: '経済', kana: 'けいざい (keizai)', speak: 'けいざい', mean: 'Ekonomi', lvl: 'N3', src: 'JLPT N3', icon: '📈' },
+    { kanji: '情報', kana: 'じょうほう (jouhou)', speak: 'じょうほう', mean: 'Informasi', lvl: 'N3', src: 'JLPT N3', icon: '📡' },
+    { kanji: '技術', kana: 'ぎじゅつ (gijutsu)', speak: 'ぎじゅつ', mean: 'Teknologi / Teknik', lvl: 'N3', src: 'JLPT N3', icon: '⚙️' },
+    { kanji: '影響', kana: 'えいきょう (eikyou)', speak: 'えいきょう', mean: 'Pengaruh / Dampak', lvl: 'N3', src: 'JLPT N3', icon: '🌊' },
+    { kanji: '解決', kana: 'かいけつ (kaiketsu)', speak: 'かいけつ', mean: 'Penyelesaian (Masalah)', lvl: 'N3', src: 'JLPT N3', icon: '🧩' },
+    { kanji: '努力', kana: 'どりょく (doryoku)', speak: 'どりょく', mean: 'Usaha keras / Upaya', lvl: 'N3', src: 'JLPT N3', icon: '🔥' },
+    { kanji: '責任', kana: 'せきにん (sekinin)', speak: 'せきにん', mean: 'Tanggung jawab', lvl: 'N3', src: 'JLPT N3', icon: '🎖️' },
+    { kanji: '目的', kana: 'もくてき (mokuteki)', speak: 'もくてき', mean: 'Tujuan', lvl: 'N3', src: 'JLPT N3', icon: '🏁' },
+    { kanji: '結果', kana: 'けっか (kekka)', speak: 'けっか', mean: 'Hasil / Akibat', lvl: 'N3', src: 'JLPT N3', icon: '🏆' },
+    { kanji: '理由', kana: 'りゆう (riyuu)', speak: 'りゆう', mean: 'Alasan', lvl: 'N3', src: 'JLPT N3', icon: '❓' },
+    { kanji: '比較', kana: 'ひかく (hikaku)', speak: 'ひかく', mean: 'Perbandingan', lvl: 'N3', src: 'JLPT N3', icon: '⚖️' },
+    { kanji: '増加', kana: 'ぞうか (zouka)', speak: 'ぞうか', mean: 'Peningkatan / Kenaikan', lvl: 'N3', src: 'JLPT N3', icon: '📊' },
+    { kanji: '減少', kana: 'げんしょう (genshou)', speak: 'げんしょう', mean: 'Penurunan / Pengurangan', lvl: 'N3', src: 'JLPT N3', icon: '📉' },
+    { kanji: '協力', kana: 'きょうりょく (kyouryoku)', speak: 'きょうりょく', mean: 'Kerja sama', lvl: 'N3', src: 'JLPT N3', icon: '🤲' },
+    { kanji: '信頼', kana: 'しんらい (shinrai)', speak: 'しんらい', mean: 'Kepercayaan / Mengandalkan', lvl: 'N3', src: 'JLPT N3', icon: '💎' },
+    { kanji: '発見', kana: 'はっけん (hakken)', speak: 'はっけん', mean: 'Penemuan', lvl: 'N3', src: 'JLPT N3', icon: '🔭' },
+    { kanji: '発達', kana: 'はったつ (hattatsu)', speak: 'はったつ', mean: 'Perkembangan / Kemajuan', lvl: 'N3', src: 'JLPT N3', icon: '🚀' },
+    { kanji: '表現', kana: 'ひょうげん (hyougen)', speak: 'ひょうげん', mean: 'Ekspresi / Ungkapan', lvl: 'N3', src: 'JLPT N3', icon: '🗣️' },
+    { kanji: '判断', kana: 'はんだん (handan)', speak: 'はんだん', mean: 'Penilaian / Keputusan', lvl: 'N3', src: 'JLPT N3', icon: '🧠' },
+    { kanji: '諦めます', kana: 'あきらめます (akiramemasu)', speak: 'あきらめます', mean: 'Menyerah', lvl: 'N3', src: 'JLPT N3', icon: '🏳️' },
+    { kanji: '守ります', kana: 'まもります (mamorimasu)', speak: 'まもります', mean: 'Melindungi / Mematuhi', lvl: 'N3', src: 'JLPT N3', icon: '🏰' },
+    { kanji: '伝えます', kana: 'つたえます (tsutaemasu)', speak: 'つたえます', mean: 'Menyampaikan (pesan)', lvl: 'N3', src: 'JLPT N3', icon: '📨' },
+    { kanji: '確認', kana: 'かくにん (kakunin)', speak: 'かくにん', mean: 'Konfirmasi / Pengecekan', lvl: 'N3', src: 'Irodori', icon: '☑️' },
+    { kanji: '意識', kana: 'いしき (ishiki)', speak: 'いしき', mean: 'Kesadaran', lvl: 'N3', src: 'JLPT N3', icon: '👁️' }
+  ];
+
+  // --- 24 BUNPOU (8 N5, 8 N4, 8 N3) ---
+  const bunpouData = [
+    // N5 (8)
+    { title: '1. Kalimat Pernyataan (~は ~です)', lvl: 'N5', src: 'Minna I Bab 1', desc: 'Partikel は (wa) menandai topik kalimat, diakhiri です (desu) untuk bentuk sopan.', jp: '私はインドネシア人です。', romaji: 'Watashi wa Indoneshia-jin desu.', id: 'Saya adalah orang Indonesia.' },
+    { title: '2. Objek Aktivitas (Objek + を + KK)', lvl: 'N5', src: 'Minna I Bab 6', desc: 'Partikel を (o) menandai objek tindakan. Kata kerja selalu diletakkan di akhir kalimat.', jp: '毎朝パンと卵を食べます。', romaji: 'Maiasa pan to tamago o tabemasu.', id: 'Setiap pagi makan roti dan telur.' },
+    { title: '3. Lokasi Kegiatan (Tempat + で + KK)', lvl: 'N5', src: 'Minna I Bab 6', desc: 'Partikel で (de) menunjukkan tempat berlangsungnya suatu aksi.', jp: '駅のスーパーで野菜を買います。', romaji: 'Eki no suupaa de yasai o kaimasu.', id: 'Membeli sayuran di supermarket stasiun.' },
+    { title: '4. Mengajak (~ませんか / ~ましょう)', lvl: 'N5', src: 'Irodori / Minna I', desc: '~ませんか digunakan untuk mengajak secara sopan ("Maukah...?"), ~ましょう berarti "Ayo...".', jp: '一緒にお茶を飲みませんか。', romaji: 'Issho ni ocha o nomimasen ka.', id: 'Maukah minum teh bersama?' },
+    { title: '5. Keberadaan Benda & Makhluk (います / あります)', lvl: 'N5', src: 'Minna I Bab 10', desc: 'います digunakan untuk makhluk hidup (orang/hewan), あります untuk benda mati.', jp: '教室に学生がいます。', romaji: 'Kyoushitsu ni gakusei ga imasu.', id: 'Di ruang kelas ada pelajar.' },
+    { title: '6. Keinginan (~たいです)', lvl: 'N5', src: 'Minna I Bab 13', desc: 'Ganti ~ます menjadi ~たいです untuk menyatakan keinginan melakukan sesuatu.', jp: '将来日本で働きたいです。', romaji: 'Shourai Nihon de hatarakitai desu.', id: 'Di masa depan saya ingin bekerja di Jepang.' },
+    { title: '7. Permintaan Sopan (~てください)', lvl: 'N5', src: 'Minna I Bab 14', desc: 'Kata kerja bentuk-て + ください digunakan untuk meminta orang lain melakukan sesuatu.', jp: 'ここに名前を書いてください。', romaji: 'Koko ni namae o kaite kudasai.', id: 'Tolong tulis nama di sini.' },
+    { title: '8. Menyambung Kata Sifat (~くて / ~で)', lvl: 'N5', src: 'Minna I Bab 16', desc: 'Kata sifat-i berakhiran ~くて, kata sifat-na berakhiran ~で saat digabung.', jp: 'この店は安くて美味しいです。', romaji: 'Kono mise wa yasukute oishii desu.', id: 'Toko ini murah dan enak.' },
+
+    // N4 (8)
+    { title: '9. Kemampuan (~ことができます)', lvl: 'N4', src: 'Minna I Bab 18', desc: 'Kata kerja bentuk kamus + ことができます menyatakan kemampuan ("bisa melakukan...").', jp: '漢字を少し読むことができます。', romaji: 'Kanji o sukoshi yomu koto ga dekimasu.', id: 'Saya bisa membaca sedikit Kanji.' },
+    { title: '10. Pengalaman (~たことがあります)', lvl: 'N4', src: 'Minna I Bab 19', desc: 'Kata kerja bentuk-た + ことがあります menyatakan pengalaman di masa lalu ("pernah...").', jp: '富士山に登ったことがあります。', romaji: 'Fujisan ni nobotta koto ga arimasu.', id: 'Saya pernah mendaki Gunung Fuji.' },
+    { title: '11. Memberi Saran (~たほうがいいです)', lvl: 'N4', src: 'Minna II Bab 32', desc: 'Bentuk-た + ほうがいいです (positif) atau Bentuk-ない + ほうがいいです (negatif).', jp: '早く病院へ行ったほうがいいです。', romaji: 'Hayaku byouin e itta hou ga ii desu.', id: 'Sebaiknya cepat pergi ke rumah sakit.' },
+    { title: '12. Menyatakan Alasan (~ので)', lvl: 'N4', src: 'Minna II Bab 39', desc: 'Menyatakan sebab-akibat secara lembut/sopan. Kata benda/sifat-na + なので.', jp: '電車が遅れたので、間に合いませんでした。', romaji: 'Densha ga okureta node, maniaimasen deshita.', id: 'Karena kereta terlambat, saya tidak sempat.' },
+    { title: '13. Kondisi Selesai (~てしまいます)', lvl: 'N4', src: 'Minna II Bab 29', desc: 'Menyatakan aksi selesai tuntas atau rasa penyesalan ("terlanjur...").', jp: '宿題を全部やってしまいました。', romaji: 'Shukudai o zenbu yatte shimaimashita.', id: 'Saya sudah menyelesaikan semua PR.' },
+    { title: '14. Persiapan Sebelumnya (~ておきます)', lvl: 'N4', src: 'Minna II Bab 30', desc: 'Melakukan sesuatu terlebih dahulu sebagai persiapan untuk masa depan.', jp: '旅行の前に切符を買っておきます。', romaji: 'Ryokou no mae ni kippu o katte okimasu.', id: 'Membeli tiket terlebih dahulu sebelum wisata.' },
+    { title: '15. Rencana / Niat (~つもりです)', lvl: 'N4', src: 'Minna II Bab 31', desc: 'Kata kerja bentuk kamus / bentuk-ない + つもりです ("berencana / berniat...").', jp: '来年日本へ行くつもりです。', romaji: 'Rainen Nihon e iku tsumori desu.', id: 'Tahun depan saya berencana pergi ke Jepang.' },
+    { title: '16. Menyampaikan Kabar (~そうです)', lvl: 'N4', src: 'Minna II Bab 47', desc: 'Bentuk biasa + そうです berarti "Katanya / Menurut kabar...".', jp: '天気予報によると、明日は雨だそうです。', romaji: 'Tenkiyohou ni yoru to, ashita wa ame da sou desu.', id: 'Menurut ramalan cuaca, katanya besok hujan.' },
+
+    // N3 (8)
+    { title: '17. Perubahan Kebiasaan (~ようになる)', lvl: 'N3', src: 'JLPT N3', desc: 'Menunjukkan perubahan keadaan dari tidak bisa/tidak melakukan menjadi bisa/terbiasa.', jp: '毎日練習して、日本語が話せるようになりました。', romaji: 'Mainichi renshuu shite, nihongo ga hanaseru you ni narimashita.', id: 'Karena berlatih tiap hari, saya jadi bisa berbicara bahasa Jepang.' },
+    { title: '18. Berusaha Melakukan (~ようにする)', lvl: 'N3', src: 'JLPT N3', desc: 'Menyatakan upaya sadar untuk membiasakan atau menghindari sesuatu.', jp: '健康のために、毎日野菜を食べるようにしています。', romaji: 'Kenkou no tame ni, mainichi yasai o taberu you ni shite imasu.', id: 'Demi kesehatan, saya berusaha makan sayur setiap hari.' },
+    { title: '19. Berkat / Gara-gara (~おかげで / ~せいで)', lvl: 'N3', src: 'JLPT N3', desc: '~おかげで untuk hasil positif ("berkat..."), ~せいで untuk hasil negatif ("gara-gara...").', jp: '先生のおかげで、試験に合格しました。', romaji: 'Sensei no okage de, shiken ni goukaku shimashita.', id: 'Berkat guru, saya lulus ujian.' },
+    { title: '20. Meskipun / Padahal (~のに)', lvl: 'N3', src: 'JLPT N3', desc: 'Menyatakan pertentangan yang disertai rasa heran atau kecewa ("padahal...").', jp: '約束したのに、彼は来ませんでした。', romaji: 'Yakusoku shita noni, kare wa kimasen deshita.', id: 'Padahal sudah berjanji, dia tidak datang.' },
+    { title: '21. Sedang Dalam Proses (~最中に)', lvl: 'N3', src: 'JLPT N3', desc: 'KK-ている / KB + の最中に berarti "tepat di tengah-tengah berlangsungnya...".', jp: '会議の最中に電話が鳴りました。', romaji: 'Kaigi no saichuu ni denwa ga narimashita.', id: 'Telepon berbunyi tepat di tengah rapat.' },
+    { title: '22. Bukan Hanya A, Tapi Juga B (~だけでなく)', lvl: 'N3', src: 'JLPT N3', desc: 'Menambahkan informasi yang lebih luas ("tidak hanya..., melainkan juga...").', jp: '彼は英語だけでなく、日本語も話せます。', romaji: 'Kare wa eigo dake de naku, nihongo mo hanasemasu.', id: 'Dia tidak hanya bisa bahasa Inggris, tapi juga bahasa Jepang.' },
+    { title: '23. Semakin A, Semakin B (~ば ~ほど)', lvl: 'N3', src: 'JLPT N3', desc: 'Menunjukkan perbandingan sejajar ("semakin..., semakin...").', jp: '日本語は勉強すればするほど面白いです。', romaji: 'Nihongo wa benkyou sureba suru hodo omoshiroi desu.', id: 'Bahasa Jepang semakin dipelajari semakin menarik.' },
+    { title: '24. Seharusnya / Pasti (~はずです)', lvl: 'N3', src: 'JLPT N3', desc: 'Keyakinan pembicara berdasarkan alasan atau logika yang jelas ("seharusnya...").', jp: '荷物はもう届いているはずです。', romaji: 'Nimotsu wa mou todoite iru hazu desu.', id: 'Barang kirimannya seharusnya sudah sampai.' }
+  ];
+
+  // --- 30 PRACTICE MENYUSUN KALIMAT (10 N5, 10 N4, 10 N3) ---
+  const practiceList = [
+    // N5 (10)
+    { lvl: 'N5', src: 'Minna I Bab 1', indo: '"Saya adalah orang Indonesia."', words: ['私は', 'インドネシア人', 'です'], distractors: ['日本', 'います'] },
+    { lvl: 'N5', src: 'Minna I Bab 6', indo: '"Setiap pagi makan roti dan telur."', words: ['毎朝', 'パンと', '卵を', '食べます'], distractors: ['飲みます', '駅で'] },
+    { lvl: 'N5', src: 'Minna I Bab 6', indo: '"Membeli sayuran di supermarket."', words: ['スーパーで', '野菜を', '買います'], distractors: ['スーパーへ', '見ます'] },
+    { lvl: 'N5', src: 'Irodori', indo: '"Maukah minum teh bersama?"', words: ['一緒に', 'お茶を', '飲みませんか'], distractors: ['食べます', '水を'] },
+    { lvl: 'N5', src: 'Minna I Bab 10', indo: '"Di ruang kelas ada pelajar."', words: ['教室に', '学生が', 'います'], distractors: ['あります', '学生を'] },
+    { lvl: 'N5', src: 'Minna I Bab 13', indo: '"Saya ingin bekerja di Jepang."', words: ['私は', '日本で', '働きたいです'], distractors: ['働きます', '日本へ'] },
+    { lvl: 'N5', src: 'Minna I Bab 14', indo: '"Tolong tulis nama di sini."', words: ['ここに', '名前を', '書いてください'], distractors: ['書きます', '読んで'] },
+    { lvl: 'N5', src: 'Minna I Bab 16', indo: '"Toko ini murah dan enak."', words: ['この店は', '安くて', '美味しいです'], distractors: ['安いの', '高いです'] },
+    { lvl: 'N5', src: 'Minna I Bab 5', indo: '"Besok pergi ke stasiun dengan kereta."', words: ['明日', '電車で', '駅へ', '行きます'], distractors: ['昨日', '駅を'] },
+    { lvl: 'N5', src: 'Irodori', indo: '"Keluarga saya sehat."', words: ['私の', '家族は', '元気です'], distractors: ['元気な', 'います'] },
+
+    // N4 (10)
+    { lvl: 'N4', src: 'Minna I Bab 18', indo: '"Saya bisa membaca Kanji."', words: ['私は', '漢字を', '読む', 'ことができます'], distractors: ['読みます', 'あります'] },
+    { lvl: 'N4', src: 'Minna I Bab 19', indo: '"Saya pernah pergi ke Jepang."', words: ['私は', '日本へ', '行った', 'ことがあります'], distractors: ['行く', 'できます'] },
+    { lvl: 'N4', src: 'Minna II Bab 32', indo: '"Sebaiknya pergi ke rumah sakit."', words: ['病院へ', '行った', 'ほうが', 'いいです'], distractors: ['行く', '悪いです'] },
+    { lvl: 'N4', src: 'Minna II Bab 39', indo: '"Karena kereta terlambat, tidak sempat."', words: ['電車が', '遅れたので', '間に合いませんでした'], distractors: ['遅れます', 'から'] },
+    { lvl: 'N4', src: 'Minna II Bab 29', indo: '"Sudah menyelesaikan semua PR."', words: ['宿題を', '全部', 'やってしまいました'], distractors: ['やります', 'おきます'] },
+    { lvl: 'N4', src: 'Minna II Bab 30', indo: '"Membeli tiket dulu sebelum wisata."', words: ['旅行の前に', '切符を', '買っておきます'], distractors: ['買います', 'しまいます'] },
+    { lvl: 'N4', src: 'Minna II Bab 31', indo: '"Tahun depan berencana bekerja di perusahaan."', words: ['来年', '会社で', '働く', 'つもりです'], distractors: ['働いた', 'そうです'] },
+    { lvl: 'N4', src: 'Minna II Bab 47', indo: '"Katanya besok cuacanya hujan."', words: ['明日は', '雨だ', 'そうです'], distractors: ['雨です', 'つもり'] },
+    { lvl: 'N4', src: 'Irodori', indo: '"Tolong hubungi saya sebelum rapat."', words: ['会議の前に', '連絡して', 'ください'], distractors: ['連絡します', '後で'] },
+    { lvl: 'N4', src: 'Minna II Bab 35', indo: '"Kalau ada waktu, ayo berdiskusi."', words: ['時間が', 'あれば', '相談しましょう'], distractors: ['あると', 'します'] },
+
+    // N3 (10)
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Saya jadi bisa berbicara bahasa Jepang."', words: ['日本語が', '話せる', 'ように', 'なりました'], distractors: ['話します', 'しました'] },
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Berusaha makan sayur setiap hari."', words: ['毎日', '野菜を', '食べるように', 'しています'], distractors: ['食べます', 'なっています'] },
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Berkat guru, saya lulus ujian."', words: ['先生の', 'おかげで', '試験に', '合格しました'], distractors: ['せいで', '落ちました'] },
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Padahal sudah berjanji, dia tidak datang."', words: ['約束した', 'のに', '彼は', '来ませんでした'], distractors: ['ので', '来ました'] },
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Telepon berbunyi di tengah rapat."', words: ['会議の', '最中に', '電話が', '鳴りました'], distractors: ['前に', '鳴ります'] },
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Bukan hanya Inggris, juga bisa Jepang."', words: ['英語', 'だけでなく', '日本語も', '話せます'], distractors: ['だけ', '話します'] },
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Semakin dipelajari semakin menarik."', words: ['勉強すれば', 'するほど', '面白く', 'なります'], distractors: ['すると', '面白い'] },
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Barang kirimannya seharusnya sudah sampai."', words: ['荷物は', 'もう', '届いている', 'はずです'], distractors: ['届きます', 'つもり'] },
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Demi lingkungan, mengurangi sampah."', words: ['環境の', 'ために', 'ごみを', '減らします'], distractors: ['おかげで', '増やします'] },
+    { lvl: 'N3', src: 'JLPT N3', indo: '"Mematuhi aturan itu sangat penting."', words: ['ルールを', '守ることは', 'とても', '重要です'], distractors: ['守ります', '簡単です'] }
+  ];
+
+  // --- FILTERING HELPERS ---
+  function getFilteredKanji() {
+    return globalLevel === 'ALL' ? kanjiData : kanjiData.filter(x => x.lvl === globalLevel);
+  }
+  function getFilteredKotoba() {
+    return globalLevel === 'ALL' ? kotobaList : kotobaList.filter(x => x.lvl === globalLevel);
+  }
+  function getFilteredBunpou() {
+    return globalLevel === 'ALL' ? bunpouData : bunpouData.filter(x => x.lvl === globalLevel);
+  }
+  function getFilteredPractice() {
+    return globalLevel === 'ALL' ? practiceList : practiceList.filter(x => x.lvl === globalLevel);
+  }
+
+  function setGlobalLevel(lvl, btn) {
+    globalLevel = lvl;
+    document.querySelectorAll('.lvl-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    if (currentHurufTab === 'kanji') renderKanji();
+    fcIndex = 0;
+    loadFlashcard();
+    initQuiz();
+    renderBunpou();
+    pracIdx = 0;
+    loadPractice();
+  }
+
+  // --- RENDER HURUF & KANJI ---
+  function renderKana(list, label) {
+    document.getElementById('huruf-count-info').innerText = label;
     let html = '<div class="kana-grid">';
     list.forEach(item => {
-      if (!item[0]) {
-        html += `<div class="kana-empty"></div>`;
-      } else {
-        html += `<div class="kana-card" onclick="speak('${item[0]}')">
-          <div class="kana-char">${item[0]}</div>
-          <div class="kana-romaji">${item[1]}</div>
-        </div>`;
-      }
+      if (!item[0]) html += `<div class="kana-empty"></div>`;
+      else html += `<div class="kana-card" onclick="speak('${item[0]}')"><div class="kana-char">${item[0]}</div><div class="kana-romaji">${item[1]}</div></div>`;
     });
     html += '</div>';
     document.getElementById('huruf-content').innerHTML = html;
   }
 
   function renderKanji() {
+    const list = getFilteredKanji();
+    document.getElementById('huruf-count-info').innerText = `Menampilkan ${list.length} Kanji (${globalLevel === 'ALL' ? 'N5, N4, N3' : globalLevel})`;
     let html = '<div class="kanji-list">';
-    kanjiData.forEach(item => {
+    list.forEach(item => {
       html += `<div class="kanji-item" onclick="speak('${item.k}')">
         <div class="kanji-box">${item.k}</div>
         <div class="kanji-info">
-          <h3>${item.mean}</h3>
-          <p>Bacaan: ${item.read}</p>
+          <h3>${item.mean} <span class="badge badge-${item.lvl}">${item.lvl}</span></h3>
+          <p>Bacaan: ${item.read}<br>Contoh: <b>${item.ex}</b></p>
         </div>
       </div>`;
     });
@@ -343,32 +667,27 @@
   }
 
   function switchHurufTab(type, btn) {
+    currentHurufTab = type;
     document.querySelectorAll('#screen-huruf .tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
-    if (type === 'hiragana') renderKana(hiraganaData);
-    else if (type === 'katakana') renderKana(katakanaData);
+    if (type === 'hiragana') renderKana(hiraganaData, 'Tabel Dasar Hiragana (46 Huruf)');
+    else if (type === 'katakana') renderKana(katakanaData, 'Tabel Dasar Katakana (46 Huruf)');
     else renderKanji();
   }
 
-  // --- DATA KOTOBA (FLASHCARD & QUIZ) ---
-  const kotobaList = [
-    { kanji: '猫', kana: 'ねこ (neko)', speak: 'ねこ', mean: 'Kucing', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="55" r="32" fill="#fbbf24"/><polygon points="22,35 30,12 45,28" fill="#fbbf24"/><polygon points="78,35 70,12 55,28" fill="#fbbf24"/><circle cx="38" cy="50" r="4" fill="#1e293b"/><circle cx="62" cy="50" r="4" fill="#1e293b"/><polygon points="46,58 54,58 50,63" fill="#e11d48"/></svg>' },
-    { kanji: '水', kana: 'みず (mizu)', speak: 'みず', mean: 'Air', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><path d="M50 15 C50 15 22 50 22 68 A28 28 0 0 0 78 68 C78 50 50 15 50 15 Z" fill="#38bdf8"/></svg>' },
-    { kanji: '山', kana: 'やま (yama)', speak: 'やま', mean: 'Gunung', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><polygon points="15,82 50,22 85,82" fill="#10b981"/><polygon points="39,42 50,22 61,42 54,38 50,43 46,38" fill="#ffffff"/></svg>' },
-    { kanji: '本', kana: 'ほん (hon)', speak: 'ほん', mean: 'Buku', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><rect x="24" y="18" width="52" height="64" rx="6" fill="#6366f1"/><rect x="32" y="18" width="8" height="64" fill="#4338ca"/><rect x="46" y="32" width="22" height="6" rx="2" fill="#ffffff"/></svg>' },
-    { kanji: '車', kana: 'くるま (kuruma)', speak: 'くるま', mean: 'Mobil', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><rect x="16" y="45" width="68" height="24" rx="8" fill="#ef4444"/><path d="M28 45 L36 28 L64 28 L72 45 Z" fill="#fca5a5"/><circle cx="32" cy="70" r="9" fill="#1e293b"/><circle cx="68" cy="70" r="9" fill="#1e293b"/></svg>' },
-    { kanji: 'りんご', kana: 'りんご (ringo)', speak: 'りんご', mean: 'Apel', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="56" r="28" fill="#e11d48"/><path d="M50 28 Q55 15 68 20 Q60 30 50 28 Z" fill="#10b981"/></svg>' },
-    { kanji: '時計', kana: 'とけい (tokei)', speak: 'とけい', mean: 'Jam', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#ffffff" stroke="#334155" stroke-width="6"/><line x1="50" y1="50" x2="50" y2="30" stroke="#e11d48" stroke-width="4" stroke-linecap="round"/><line x1="50" y1="50" x2="66" y2="50" stroke="#334155" stroke-width="4" stroke-linecap="round"/></svg>' },
-    { kanji: '魚', kana: 'さかな (sakana)', speak: 'さかな', mean: 'Ikan', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><ellipse cx="46" cy="50" rx="28" ry="18" fill="#0ea5e9"/><polygon points="72,50 88,34 88,66" fill="#0284c7"/><circle cx="32" cy="46" r="3" fill="#ffffff"/></svg>' },
-    { kanji: '傘', kana: 'かさ (kasa)', speak: 'かさ', mean: 'Payung', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><path d="M18 52 A32 32 0 0 1 82 52 Z" fill="#8b5cf6"/><path d="M50 52 L50 76 A6 6 0 0 1 38 76" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/></svg>' },
-    { kanji: '太陽', kana: 'たいよう (taiyou)', speak: 'たいよう', mean: 'Matahari', svg: '<svg width="70" height="70" viewBox="0 0 100 100"><circle cx="50" cy="50" r="22" fill="#f59e0b"/><circle cx="50" cy="50" r="30" fill="none" stroke="#fbbf24" stroke-width="4" stroke-dasharray="6 6"/></svg>' }
-  ];
-
+  // --- FLASHCARD ---
   let fcIndex = 0;
   function loadFlashcard() {
-    const item = kotobaList[fcIndex];
-    document.getElementById('fc-counter').innerText = `${fcIndex + 1} / ${kotobaList.length}`;
-    document.getElementById('fc-svg').innerHTML = item.svg;
+    const list = getFilteredKotoba();
+    if (fcIndex >= list.length) fcIndex = 0;
+    const item = list[fcIndex];
+    document.getElementById('fc-lvl-info').innerText = `Filter: ${globalLevel === 'ALL' ? 'Semua Level' : globalLevel} (${list.length} Kotoba)`;
+    document.getElementById('fc-counter').innerText = `${fcIndex + 1} / ${list.length}`;
+    const badge = document.getElementById('fc-badge-lvl');
+    badge.innerText = item.lvl;
+    badge.className = `badge badge-${item.lvl}`;
+    document.getElementById('fc-badge-src').innerText = item.src;
+    document.getElementById('fc-svg').innerText = item.icon;
     document.getElementById('fc-kanji').innerText = item.kanji;
     document.getElementById('fc-kana').innerText = item.kana;
     document.getElementById('fc-meaning').innerText = item.mean;
@@ -382,15 +701,15 @@
     document.getElementById('btn-reveal').innerText = isHidden ? '🙈 Sembunyikan Arti' : '👁️ Lihat Arti Indonesia';
     if (isHidden) speakCurrentKotoba();
   }
-  function speakCurrentKotoba() { speak(kotobaList[fcIndex].speak); }
-  function nextCard() { fcIndex = (fcIndex + 1) % kotobaList.length; loadFlashcard(); }
-  function prevCard() { fcIndex = (fcIndex - 1 + kotobaList.length) % kotobaList.length; loadFlashcard(); }
+  function speakCurrentKotoba() { speak(getFilteredKotoba()[fcIndex].speak); }
+  function nextCard() { const l = getFilteredKotoba(); fcIndex = (fcIndex + 1) % l.length; loadFlashcard(); }
+  function prevCard() { const l = getFilteredKotoba(); fcIndex = (fcIndex - 1 + l.length) % l.length; loadFlashcard(); }
 
-  // --- QUIZ LOGIC ---
-  let quizIdx = 0, score = 0, quizAnswered = false;
-  let quizOrder = [];
+  // --- QUIZ ---
+  let quizIdx = 0, score = 0, quizAnswered = false, quizOrder = [];
   function initQuiz() {
-    quizOrder = [...kotobaList].sort(() => Math.random() - 0.5);
+    const pool = getFilteredKotoba();
+    quizOrder = [...pool].sort(() => Math.random() - 0.5).slice(0, 15);
     quizIdx = 0; score = 0;
     renderQuiz();
   }
@@ -399,6 +718,9 @@
     document.getElementById('quiz-next-btn').style.display = 'none';
     const current = quizOrder[quizIdx];
     document.getElementById('quiz-progress').innerText = `Soal ${quizIdx + 1} / ${quizOrder.length}`;
+    const qBadge = document.getElementById('quiz-lvl-badge');
+    qBadge.innerText = current.lvl;
+    qBadge.className = `badge badge-${current.lvl}`;
     document.getElementById('quiz-score').innerText = `Skor: ${score}`;
     document.getElementById('quiz-word').innerText = current.kanji;
     document.getElementById('quiz-sub').innerText = current.kana;
@@ -435,7 +757,7 @@
       });
     }
     document.getElementById('quiz-next-btn').style.display = 'block';
-    document.getElementById('quiz-next-btn').innerText = (quizIdx + 1 < quizOrder.length) ? 'Soal Berikutnya ➡️' : '🔄 Ulangi Quiz';
+    document.getElementById('quiz-next-btn').innerText = (quizIdx + 1 < quizOrder.length) ? 'Soal Berikutnya ➡️' : '🔄 Mulai Quiz Baru';
   }
   function speakQuiz() { speak(quizOrder[quizIdx].speak); }
   function nextQuiz() {
@@ -443,16 +765,27 @@
     else { initQuiz(); }
   }
 
-  // --- PRACTICE MENYUSUN KALIMAT ---
-  const practiceList = [
-    { indo: '"Saya minum air."', words: ['私は', '水を', '飲みます'], distractors: ['パンを', '行きます'] },
-    { indo: '"Saya adalah pelajar."', words: ['私は', '学生', 'です'], distractors: ['猫', '食べます'] },
-    { indo: '"Saya makan apel."', words: ['私は', 'りんごを', '食べます'], distractors: ['水を', '本'] },
-    { indo: '"Besok pergi ke Jepang."', words: ['明日', '日本へ', '行きます'], distractors: ['昨日', '飲みます'] },
-    { indo: '"Ini adalah buku."', words: ['これは', '本', 'です'], distractors: ['魚', '私は'] }
-  ];
-  let pracIdx = 0, selectedWords = [], bankWords = [];
+  // --- BUNPOU ---
+  function renderBunpou() {
+    const list = getFilteredBunpou();
+    let html = `<div class="summary-count">Menampilkan ${list.length} Pola Tata Bahasa (${globalLevel === 'ALL' ? 'N5–N3' : globalLevel})</div>`;
+    list.forEach(b => {
+      html += `<div class="grammar-box">
+        <h3><span>${b.title}</span> <span class="badge badge-${b.lvl}">${b.lvl}</span></h3>
+        <p style="font-size:0.74rem; color:#475569; font-weight:600; margin-bottom:4px;">Sumber: ${b.src}</p>
+        <p>${b.desc}</p>
+        <div class="grammar-ex" onclick="speak('${b.jp}')">
+          <b>🔊 ${b.jp}</b><br>
+          <i>${b.romaji}</i><br>
+          Artinya: ${b.id}
+        </div>
+      </div>`;
+    });
+    document.getElementById('kalimat-materi').innerHTML = html;
+  }
 
+  // --- PRACTICE ---
+  let pracIdx = 0, selectedWords = [], bankWords = [];
   function switchKalimatTab(tab, btn) {
     document.querySelectorAll('#screen-kalimat .tab-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -462,8 +795,14 @@
   }
 
   function loadPractice() {
-    const item = practiceList[pracIdx];
-    document.getElementById('prac-num').innerText = `Latihan ${pracIdx + 1} / ${practiceList.length}`;
+    const list = getFilteredPractice();
+    if (pracIdx >= list.length) pracIdx = 0;
+    const item = list[pracIdx];
+    document.getElementById('prac-num').innerText = `Latihan ${pracIdx + 1} / ${list.length}`;
+    const pBadge = document.getElementById('prac-hint-lvl');
+    pBadge.innerText = item.lvl;
+    pBadge.className = `badge badge-${item.lvl}`;
+    document.getElementById('prac-source').innerText = `Ref: ${item.src}`;
     document.getElementById('prac-indo').innerText = item.indo;
     selectedWords = [];
     bankWords = [...item.words, ...item.distractors].sort(() => Math.random() - 0.5);
@@ -476,7 +815,7 @@
     const ansEl = document.getElementById('prac-answer');
     const bankEl = document.getElementById('prac-bank');
     ansEl.innerHTML = selectedWords.length === 0
-      ? '<span style="color:#fda4af; font-size:0.85rem;">Ketuk kata di bawah untuk menyusun...</span>'
+      ? '<span style="color:#fda4af; font-size:0.83rem;">Ketuk blok kata di bawah...</span>'
       : selectedWords.map((w, i) => `<div class="word-chip selected" onclick="removeWord(${i})">${w}</div>`).join('');
 
     bankEl.innerHTML = bankWords.map((w, i) =>
@@ -504,7 +843,7 @@
   function resetPractice() { loadPractice(); }
 
   function checkPractice() {
-    const item = practiceList[pracIdx];
+    const item = getFilteredPractice()[pracIdx];
     const userSentence = selectedWords.join('');
     const correctSentence = item.words.join('');
     const fb = document.getElementById('prac-feedback');
@@ -519,16 +858,16 @@
     } else {
       fb.style.background = '#fee2e2';
       fb.style.color = '#991b1b';
-      fb.innerText = '❌ Susunan belum tepat. Coba perhatikan urutan partikel dan kata kerjanya!';
+      fb.innerText = '❌ Susunan belum tepat. Cek kembali urutan partikel dan pola bunpou-nya!';
     }
   }
 
   function nextPractice() {
-    pracIdx = (pracIdx + 1) % practiceList.length;
+    const list = getFilteredPractice();
+    pracIdx = (pracIdx + 1) % list.length;
     loadPractice();
   }
 
-  // --- NAVIGATION ---
   function navTo(screenId, btn) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-' + screenId).classList.add('active');
@@ -536,10 +875,11 @@
     btn.classList.add('active');
   }
 
-  // Init awal
-  renderKana(hiraganaData);
+  // Init
+  renderKana(hiraganaData, 'Tabel Dasar Hiragana (46 Huruf)');
   loadFlashcard();
   initQuiz();
+  renderBunpou();
 </script>
 </body>
 </html>
